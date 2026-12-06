@@ -532,6 +532,19 @@ void LuxCoreApp::RunApp(
     style.Colors[ImGuiCol_Button] = ImVec4(0.00f, 0.45f, 0.95f, 0.75f);
     style.Colors[ImGuiCol_ButtonHovered] = ImVec4(0.00f, 0.85f, 1.00f, 0.90f);
   }
+  {
+    ImGuiStyle &style = ImGui::GetStyle();
+    style.WindowRounding = 6.0f;
+    style.FrameRounding = 4.0f;
+    style.Colors[ImGuiCol_WindowBg] = ImVec4(0.02f, 0.05f, 0.12f, 0.94f);
+    style.Colors[ImGuiCol_TitleBg] = ImVec4(0.02f, 0.07f, 0.18f, 1.00f);
+    style.Colors[ImGuiCol_TitleBgActive] = ImVec4(0.00f, 0.40f, 1.00f, 1.00f);
+    style.Colors[ImGuiCol_MenuBarBg] = ImVec4(0.02f, 0.06f, 0.16f, 1.00f);
+    style.Colors[ImGuiCol_Header] = ImVec4(0.00f, 0.50f, 0.90f, 0.45f);
+    style.Colors[ImGuiCol_HeaderHovered] = ImVec4(0.00f, 0.75f, 1.00f, 0.65f);
+    style.Colors[ImGuiCol_Button] = ImVec4(0.00f, 0.45f, 0.95f, 0.75f);
+    style.Colors[ImGuiCol_ButtonHovered] = ImVec4(0.00f, 0.85f, 1.00f, 0.90f);
+  }
 
   int lastFrameBufferWidth, lastFrameBufferHeight;
   glfwGetFramebufferSize(window, &lastFrameBufferWidth, &lastFrameBufferHeight);
