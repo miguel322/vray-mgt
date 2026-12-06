@@ -73,6 +73,7 @@ jobs:
         run: |
           cmake -S build-system/spirv -B bake-build -G Ninja
           cmake --build bake-build --target spirv-baker --parallel
+          cmake --build bake-build --parallel 1 --target spirv-baker --parallel
           cmake --build bake-build --parallel 1
 
           # Check that the modules have actually been baked
