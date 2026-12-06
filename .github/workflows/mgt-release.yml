@@ -1,0 +1,43 @@
+name: MGT Release Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag de release (ej. v1.0.0)"
+        required: true
+        default: "v1.0.0"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  call-build-samples:
+    uses: ./.github/workflows/sample-builder.yml
+    with:
+      repository: ${{ github.repository }}
+      ref: ${{ github.ref }}
+
+  publish-release:
+    needs: [call-build-samples]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: LuxCore-Samples-*
+          path: dist
+          merge-multiple: true
+      - name: Rename packages for V-ray MGT
+        run: |
+          ls -la dist
+          if [ -f dist/LuxCoreSamples-Windows-X64.zip ]; then mv dist/LuxCoreSamples-Windows-X64.zip dist/vray-mgt-windows-x64.zip; fi
+          if [ -f dist/LuxCoreSamples-macOS-ARM64.zip ]; then mv dist/LuxCoreSamples-macOS-ARM64.zip dist/vray-mgt-macos-arm64.zip; fi
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          name: "V-ray MGT ${{ inputs.tag || github.ref_name }}"
+          files: dist/*.zip
