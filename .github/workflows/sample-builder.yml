@@ -97,7 +97,7 @@ jobs:
       #CXX_VERSION: 20
       #GCC_VERSION: 14
       #GLIBC_VERSION: 2_28
-      PYTHON_MINOR: ${{ matrix.python-minor }}
+      PYTHON_MINOR: "13"
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       OWNER: ${{ github.repository_owner }}
       REPO: ${{ github.event.repository.name }}
@@ -140,7 +140,7 @@ jobs:
           import json
           from pathlib import Path
 
-          if (input_version := "${{ inputs.release-version }}"):
+          if (input_version := "${{ inputs.version }}"):
             version = input_version
           else:
             # Fall back to default
@@ -441,26 +441,3 @@ jobs:
           path: ${{ github.workspace }}/LuxCoreSamples-${{ runner.os }}-${{ runner.arch }}.zip
           #path: ${{ github.workspace }}/out/install/Release
 
-  attest-samples:
-    needs: [build-samples]
-    runs-on: ubuntu-latest
-    permissions:
-      attestations: write
-      id-token: write
-    outputs:
-      attestation-url: ${{ steps.attestation-step.outputs.attestation-url }}
-
-    steps:
-      - uses: actions/download-artifact@v4
-        if: ${{ !env.ACT }}
-        with:
-          pattern: LuxCore-*
-          path: ${{ github.workspace }}/dist
-          merge-multiple: false
-
-      - name: Generate artifact attestations
-        id: attestation-step
-        if: ${{ !env.ACT }}
-        uses: actions/attest-build-provenance@v2
-        with:
-          subject-path: ${{ github.workspace }}/dist/*
