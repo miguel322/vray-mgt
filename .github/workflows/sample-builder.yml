@@ -29,9 +29,6 @@ on:
       branch:
         description: "The branch that has been checked out"
         value: ${{ jobs.build-samples.outputs.branch }}
-      attestation-url:
-        description: "The url to the attestations"
-        value: ${{ jobs.attest-samples.outputs.attestation-url }}
       version:
         description: "The version actually built"
         value: ${{ jobs.build-samples.outputs.version }}
